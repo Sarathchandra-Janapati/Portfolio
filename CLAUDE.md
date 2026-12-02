@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Personal portfolio for Sarath Chandra Janapati (AI Engineer, Hyderabad). It is a single static page with no build step, no package manager and no tests. Remote: `https://github.com/Sarathchandra-Janapati/portfolio.git` (branch `main`).
+Personal portfolio for Sarath Chandra Janapati (AI Engineer, Hyderabad). It is a single static page with no build step, no package manager and no tests. Remote: `https://github.com/Sarathchandra-Janapati/Portfolio.git` (branch `main`).
 
 - `index.html`: the whole site. Inline `<style>`, an SVG icon sprite (`<symbol id="i-*">`), the markup, and one inline `<script>` IIFE.
 - `profile.jpg`: the round avatar in the header.
