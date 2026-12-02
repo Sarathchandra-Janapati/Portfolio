@@ -1,1050 +1,784 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sarath Chandra - Python Developer & Researcher</title>
-    <meta name="description" content="Portfolio of Sarath Chandra, published researcher and Python developer passionate about AI/ML and open source.">
-    <meta name="theme-color" content="#2563eb">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary: #2563eb;
-            --primary-dark: #1e40af;
-            --bg: #f8fafc;
-            --bg-dark: #0f172a;
-            --card: #ffffff;
-            --card-dark: #0f172a;
-            --text: #1e293b;
-            --text-light: #64748b;
-            --border: #e2e8f0;
-            --border-dark: #1e293b;
-            --success: #16a34a;
-            --warning: #ea580c;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg: #0f172a;
-                --card: #0f172a;
-                --text: #f1f5f9;
-                --text-light: #cbd5e1;
-                --border: #1e293b;
-            }
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-        }
-
-        .container {
-            max-width: 56rem;
-            margin: 0 auto;
-            padding: 0 1.5rem;
-        }
-
-        header {
-            border-bottom: 1px solid var(--border);
-            background: var(--card);
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            padding: 1rem 0;
-        }
-
-        .header-content {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 1.5rem;
-        }
-
-        .header-title {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .logo {
-            width: 40px;
-            height: 40px;
-            background: #2563eb;
-            border-radius: 0.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: bold;
-            font-size: 20px;
-        }
-
-        h1 {
-            font-size: 1.5rem;
-            font-weight: 700;
-        }
-
-        .header-link {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.5rem 1rem;
-            border-radius: 0.5rem;
-            background: var(--border);
-            color: var(--text);
-            text-decoration: none;
-            font-size: 0.875rem;
-            font-weight: 500;
-            transition: background 0.2s;
-        }
-
-        .header-link:hover {
-            background: var(--border-dark);
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            flex-wrap: wrap;
-            justify-content: flex-end;
-        }
-
-        .hero {
-            margin: 3rem 0;
-        }
-
-        .hero-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 1rem;
-            padding: 2rem 3rem;
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) 180px;
-            gap: 2rem;
-            align-items: center;
-        }
-
-        .hero-copy {
-            min-width: 0;
-        }
-
-        .profile-photo-wrap {
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            padding: 4px;
-            background: linear-gradient(135deg, #2563eb, #16a34a);
-        }
-
-        .profile-photo,
-        .profile-fallback {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            border: 4px solid var(--card);
-        }
-
-        .profile-photo {
-            display: block;
-            object-fit: cover;
-            object-position: center;
-        }
-
-        .profile-fallback {
-            display: none;
-            align-items: center;
-            justify-content: center;
-            background: #2563eb;
-            color: white;
-            font-size: 2.5rem;
-            font-weight: 700;
-        }
-
-        h2 {
-            font-size: 2.25rem;
-            margin-bottom: 1rem;
-            line-height: 1.2;
-        }
-
-        h3 {
-            font-size: 1.25rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .subtitle {
-            font-size: 1.125rem;
-            color: var(--text-light);
-            margin-bottom: 0.75rem;
-        }
-
-        .availability {
-            color: var(--text);
-            font-size: 0.95rem;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-        }
-
-        .button-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.75rem 1.5rem;
-            border-radius: 0.5rem;
-            font-weight: 500;
-            text-decoration: none;
-            transition: all 0.2s;
-            border: none;
-            cursor: pointer;
-            font-size: 1rem;
-        }
-
-        .btn-primary {
-            background: #2563eb;
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: #1e40af;
-        }
-
-        .btn-secondary {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text);
-        }
-
-        .btn-secondary:hover {
-            background: var(--border);
-        }
-
-        .tabs {
-            display: flex;
-            gap: 0.5rem;
-            border-bottom: 1px solid var(--border);
-            margin: 2rem 0;
-            overflow-x: auto;
-        }
-
-        .tab-btn {
-            padding: 0.75rem 1.5rem;
-            border: none;
-            background: transparent;
-            color: var(--text-light);
-            font-weight: 500;
-            border-bottom: 2px solid transparent;
-            cursor: pointer;
-            transition: all 0.2s;
-            white-space: nowrap;
-        }
-
-        .tab-btn.active {
-            color: #2563eb;
-            border-bottom-color: #2563eb;
-        }
-
-        .tab-content {
-            display: none;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        .card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 0.75rem;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .card:hover {
-            border-color: #2563eb;
-            transition: border-color 0.2s;
-        }
-
-        .card-header {
-            display: flex;
-            align-items: start;
-            justify-content: space-between;
-            margin-bottom: 1rem;
-        }
-
-        .card-title {
-            font-size: 1.25rem;
-            font-weight: 700;
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 0.25rem 0.75rem;
-            background: rgba(37, 99, 235, 0.1);
-            color: #2563eb;
-            border-radius: 2rem;
-            font-size: 0.75rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
-        .badge-success {
-            background: rgba(22, 163, 74, 0.1);
-            color: #16a34a;
-        }
-
-        .badge-warning {
-            background: rgba(234, 88, 12, 0.1);
-            color: #ea580c;
-        }
-
-        .stat-card {
-            flex: 1;
-            min-width: 250px;
-        }
-
-        .stat-number {
-            font-size: 1.875rem;
-            font-weight: 700;
-            color: #2563eb;
-            margin: 0.5rem 0;
-        }
-
-        .stat-label {
-            color: var(--text-light);
-            font-size: 0.875rem;
-        }
-
-        .tech-tag {
-            display: inline-block;
-            padding: 0.5rem 0.75rem;
-            background: rgba(37, 99, 235, 0.1);
-            color: #2563eb;
-            border-radius: 2rem;
-            font-size: 0.875rem;
-            font-weight: 500;
-            margin-right: 0.5rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .highlight-list {
-            list-style: none;
-            margin: 1rem 0;
-        }
-
-        .highlight-list li {
-            padding: 0.25rem 0;
-            color: var(--text-light);
-            font-size: 0.875rem;
-        }
-
-        .highlight-list li:before {
-            content: "✓ ";
-            color: #16a34a;
-            font-weight: bold;
-            margin-right: 0.5rem;
-        }
-
-        .publication-meta {
-            background: var(--border);
-            border-radius: 0.5rem;
-            padding: 1rem;
-            font-size: 0.875rem;
-            margin: 1rem 0;
-            line-height: 1.8;
-        }
-
-        .publication-meta strong {
-            color: var(--text);
-        }
-
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-
-        .featured-project-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-
-        .project-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 0.75rem;
-            padding: 1.5rem;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .project-card.featured {
-            border-top: 4px solid #2563eb;
-        }
-
-        .project-preview {
-            min-height: 110px;
-            border: 1px solid var(--border);
-            border-radius: 0.5rem;
-            margin-bottom: 1rem;
-            padding: 1rem;
-            background: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(22, 163, 74, 0.1));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text);
-            font-weight: 700;
-            text-align: center;
-        }
-
-        .project-card:hover {
-            border-color: #2563eb;
-            transition: border-color 0.2s;
-        }
-
-        .project-card h4 {
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-            color: var(--text);
-        }
-
-        .project-desc {
-            color: var(--text-light);
-            font-size: 0.875rem;
-            margin-bottom: 1rem;
-            flex-grow: 1;
-        }
-
-        .project-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.75rem;
-            color: var(--text-light);
-            gap: 1rem;
-            margin-bottom: 1rem;
-        }
-
-        .project-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .project-tags span {
-            padding: 0.25rem 0.6rem;
-            background: rgba(37, 99, 235, 0.1);
-            color: #2563eb;
-            border-radius: 999px;
-            font-size: 0.75rem;
-            font-weight: 600;
-        }
-
-        .project-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            margin-top: auto;
-        }
-
-        .project-action {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0.55rem 0.85rem;
-            border: 1px solid var(--border);
-            border-radius: 0.5rem;
-            color: var(--text);
-            font-size: 0.8rem;
-            font-weight: 600;
-            text-decoration: none;
-        }
-
-        .project-action.primary {
-            background: #2563eb;
-            border-color: #2563eb;
-            color: white;
-        }
-
-        .project-action:hover {
-            background: var(--border);
-            text-decoration: none;
-        }
-
-        .project-action.primary:hover {
-            background: #1e40af;
-        }
-
-        .more-projects {
-            display: grid;
-            gap: 0.75rem;
-        }
-
-        .more-project-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            padding: 1rem;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 0.75rem;
-        }
-
-        .more-project-item h4 {
-            font-size: 0.95rem;
-            margin-bottom: 0.25rem;
-        }
-
-        .more-project-item p {
-            color: var(--text-light);
-            font-size: 0.8rem;
-        }
-
-        .project-link {
-            color: #2563eb;
-            text-decoration: none;
-            font-weight: 500;
-        }
-
-        .project-link:hover {
-            text-decoration: underline;
-        }
-
-        .closed-by {
-            background: var(--border);
-            border-radius: 0.5rem;
-            padding: 1rem;
-            font-size: 0.875rem;
-        }
-
-        .closed-by strong {
-            color: var(--text);
-        }
-
-        a {
-            color: #2563eb;
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        .skill-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-            gap: 0.75rem;
-        }
-
-        .skill-item {
-            padding: 0.75rem;
-            background: var(--border);
-            border-radius: 0.5rem;
-            text-align: center;
-            font-weight: 500;
-            font-size: 0.875rem;
-        }
-
-        .stats-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-
-        footer {
-            border-top: 1px solid var(--border);
-            background: var(--card);
-            margin-top: 3rem;
-            padding: 2rem 0;
-            text-align: center;
-            color: var(--text-light);
-            font-size: 0.875rem;
-        }
-
-        .footer-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            justify-content: center;
-            margin-top: 1rem;
-            font-weight: 600;
-        }
-
-        @media (max-width: 768px) {
-            h2 {
-                font-size: 1.875rem;
-            }
-
-            .hero-card {
-                padding: 1.5rem;
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-
-            .profile-photo-wrap {
-                order: -1;
-                margin: 0 auto;
-                width: 150px;
-                height: 150px;
-            }
-
-            .button-group {
-                justify-content: center;
-                flex-direction: column;
-            }
-
-            .btn {
-                justify-content: center;
-            }
-
-            .header-content {
-                align-items: flex-start;
-                gap: 1rem;
-                flex-direction: column;
-            }
-
-            .header-actions {
-                width: 100%;
-                justify-content: flex-start;
-            }
-
-            .project-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .more-project-item {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .project-actions {
-                width: 100%;
-            }
-
-            .project-action {
-                flex: 1;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarath Chandra · AI Engineer</title>
+<meta name="description" content="Sarath Chandra Janapati, AI Engineer in Hyderabad. Agentic AI, RAG, LLM services and ML models, shipped to production. Published in Elsevier's Measurement.">
+<meta name="theme-color" content="#f3efe6">
+<meta property="og:title" content="Sarath Chandra · AI Engineer">
+<meta property="og:description" content="Agentic AI, RAG and ML systems, shipped to production. Ask the agent on the page.">
+<meta property="og:image" content="profile.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── Tokens: paper & ink, one signal colour ─────────────────── */
+:root {
+  --paper: #f3efe6;
+  --surface: #fbf9f4;
+  --ink: #17150f;
+  --muted: #6b665b;
+  --faint: #a39d8f;
+  --line: #e2dccf;
+  --line-strong: #cfc7b6;
+
+  --signal: #ff5a1f;
+  --blue: #3355ff;
+  --green: #1f9d55;
+
+  /* agent console */
+  --c-bg: #15130f;
+  --c-surface: #1d1a15;
+  --c-line: #2c2822;
+  --c-text: #ece6d8;
+  --c-dim: #8a8476;
+  --c-ok: #7fd18c;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --t-fast: 140ms; --t: 200ms; --t-slow: 260ms;
+
+  --serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15.5px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+img, svg { display: block; max-width: 100%; }
+::selection { background: var(--signal); color: #fff; }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 6px; }
+.container { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+@media (min-width: 720px) { .container { padding: 0 32px; } }
+.mono { font-family: var(--mono); }
+.label { font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+.pressable { transition: transform var(--t-fast) var(--ease-out), background-color var(--t) var(--ease-out), border-color var(--t) var(--ease-out), color var(--t) var(--ease-out); }
+.pressable:active { transform: scale(0.97); }
+
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); font-size: 14px; font-weight: 500; white-space: nowrap; }
+.btn svg { width: 15px; height: 15px; flex: none; }
+.btn-ink { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { border-color: var(--ink); }
+  .btn-ink:hover { background: #2c2920; }
+}
+.morph { display: inline-grid; }
+.morph > span { grid-area: 1 / 1; transition: opacity var(--t) var(--ease-out), filter var(--t) var(--ease-out), transform var(--t) var(--ease-out); }
+.morph > span:last-child { opacity: 0; filter: blur(4px); transform: translateY(6px); }
+[data-state="done"] .morph > span:first-child { opacity: 0; filter: blur(4px); transform: translateY(-6px); }
+[data-state="done"] .morph > span:last-child { opacity: 1; filter: none; transform: none; }
+
+/* ── Header ─────────────────────────────────────────────────── */
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(243,239,230,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid transparent; transition: border-color var(--t) var(--ease-out); }
+.site-header.scrolled { border-bottom-color: var(--line); }
+.header-row { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; }
+.brand img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+.nav { display: none; gap: 2px; }
+.nav a { padding: 7px 12px; border-radius: 999px; font-size: 14px; color: var(--muted); }
+@media (hover: hover) and (pointer: fine) { .nav a:hover { color: var(--ink); background: var(--surface); } }
+.header-actions { display: flex; gap: 8px; align-items: center; }
+.header-actions .btn { height: 36px; padding: 0 14px; }
+@media (min-width: 820px) { .nav { display: flex; } }
+.brand span { white-space: nowrap; }
+@media (max-width: 479px) { .header-resume { display: none !important; } }
+
+.popover-wrap { position: relative; }
+.popover {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 60; min-width: 230px; padding: 6px;
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: 14px;
+  box-shadow: 0 18px 40px -16px rgba(23,21,15,.35);
+  opacity: 0; transform: scale(.96); filter: blur(4px); visibility: hidden;
+  transition: opacity 120ms var(--ease-exit), transform 120ms var(--ease-exit), filter 120ms var(--ease-exit), visibility 0s linear 120ms;
+}
+.popover.open { opacity: 1; transform: none; filter: none; visibility: visible; transition: opacity var(--t) var(--ease-out), transform var(--t) var(--ease-out), filter var(--t) var(--ease-out), visibility 0s; }
+.popover a, .popover button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 12px; border-radius: 8px; font-size: 14px; text-align: left; }
+.popover svg { width: 15px; height: 15px; color: var(--muted); }
+.popover small { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--faint); }
+@media (hover: hover) and (pointer: fine) { .popover a:hover, .popover button:hover { background: var(--paper); } }
+
+/* ── Hero ───────────────────────────────────────────────────── */
+.hero { padding: 36px 0 48px; }
+@media (min-width: 960px) { .hero { padding: 56px 0 72px; } }
+.hero-grid { display: grid; gap: 36px; }
+@media (min-width: 960px) { .hero-grid { grid-template-columns: 1fr 1.08fr; gap: 48px; align-items: start; } }
+.status { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.status i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(31,157,85,.15); flex: none; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(46px, 7vw, 82px); line-height: .98; letter-spacing: -.02em; margin-top: 16px; }
+h1 em { color: var(--signal); }
+.lede { margin-top: 20px; font-size: 17px; color: var(--muted); max-width: 520px; }
+.lede strong { color: var(--ink); font-weight: 500; }
+.cta { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; }
+.stats { margin-top: 32px; display: grid; grid-template-columns: repeat(4, auto); gap: 12px 28px; justify-content: start; }
+@media (max-width: 480px) { .stats { grid-template-columns: repeat(2, auto); } }
+.stat b { display: block; font-family: var(--serif); font-size: 36px; font-weight: 400; line-height: 1; }
+.stat span { font-size: 12.5px; color: var(--muted); line-height: 1.3; display: block; margin-top: 4px; max-width: 120px; }
+
+/* ── Agent console ──────────────────────────────────────────── */
+.agent { background: var(--c-bg); color: var(--c-text); border-radius: 18px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(23,21,15,.55); scroll-margin-top: 76px; }
+.agent-bar { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--c-line); font-family: var(--mono); font-size: 12px; color: var(--c-dim); }
+.agent-bar .dots { display: flex; gap: 5px; }
+.agent-bar .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--c-line); }
+.agent-bar .title { color: var(--c-text); }
+.pill { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--c-line); font-size: 11px; }
+.pill i { width: 6px; height: 6px; border-radius: 50%; background: var(--c-dim); transition: background-color var(--t) var(--ease-out); }
+.agent[data-busy="true"] .pill i { background: var(--signal); animation: pulse 900ms ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+
+.graph { display: flex; align-items: center; padding: 16px 16px 12px; overflow-x: auto; scrollbar-width: none; }
+.graph::-webkit-scrollbar { display: none; }
+.node { flex: none; font-family: var(--mono); font-size: 11px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--c-line); color: var(--c-dim); background: var(--c-surface); transition: color var(--t) var(--ease-out), border-color var(--t) var(--ease-out), background-color var(--t) var(--ease-out), box-shadow var(--t) var(--ease-out); }
+.node.done { color: var(--c-text); border-color: #4a443a; }
+.node.active { color: #fff; background: var(--signal); border-color: var(--signal); box-shadow: 0 0 0 4px rgba(255,90,31,.18); }
+.node.blocked { color: #fff; background: #c53030; border-color: #c53030; }
+.edge { flex: 1; min-width: 14px; height: 1px; background: var(--c-line); position: relative; overflow: hidden; }
+.edge::after { content: ""; position: absolute; inset: 0; background: var(--signal); transform: scaleX(0); transform-origin: left; transition: transform var(--t-slow) var(--ease-out); }
+.edge.on::after { transform: scaleX(1); }
+@media (max-width: 479px) {
+  .graph { padding: 14px 12px 10px; }
+  .node { font-size: 10px; padding: 4px 7px; }
+  .edge { min-width: 6px; }
+}
+
+.trace { list-style: none; padding: 4px 16px 0; min-height: 168px; font-family: var(--mono); font-size: 12px; }
+.step { display: grid; grid-template-columns: 70px 1fr auto; gap: 10px; align-items: baseline; padding: 6px 0; border-bottom: 1px dashed var(--c-line); animation: stepIn var(--t-slow) var(--ease-out) both; }
+@keyframes stepIn { from { opacity: 0; filter: blur(4px); transform: translateY(4px); } }
+.step .k { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; }
+.k-route { color: #ffb38a; } .k-tool { color: #9fb2ff; } .k-retrieve { color: #c6a7ff; } .k-guard { color: var(--c-ok); } .k-blocked { color: #ff8a8a; }
+.step .d { color: var(--c-text); overflow-wrap: anywhere; }
+.step .d small { color: var(--c-dim); font-size: 11.5px; }
+.step .ms { color: var(--c-dim); font-size: 11px; }
+.trace-empty { color: var(--c-dim); padding: 10px 0; }
+
+.answer { margin: 14px 16px 0; padding: 14px 16px; border-radius: 12px; background: var(--c-surface); border: 1px solid var(--c-line); min-height: 96px; font-size: 14.5px; line-height: 1.55; }
+.answer strong { color: #fff; font-weight: 500; }
+.answer a { color: #ffb38a; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.answer .caret { display: inline-block; width: 7px; height: 14px; background: var(--signal); vertical-align: -2px; margin-left: 2px; }
+.metrics { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 10px 16px 0; font-family: var(--mono); font-size: 11px; color: var(--c-dim); }
+.metrics b { color: var(--c-text); font-weight: 400; }
+
+.ask { padding: 14px 16px 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.q { font-size: 12.5px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--c-line); color: var(--c-text); background: transparent; }
+@media (hover: hover) and (pointer: fine) { .q:not(:disabled):hover { border-color: var(--signal); color: #fff; } }
+.q:disabled, .ask-form button:disabled { opacity: .45; cursor: default; }
+.ask-form { margin-top: 10px; display: flex; gap: 8px; }
+.ask-form input { flex: 1; min-width: 0; height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--c-line); background: var(--c-surface); color: var(--c-text); font-size: 14px; outline: none; transition: border-color var(--t) var(--ease-out); }
+.ask-form input::placeholder { color: var(--c-dim); }
+.ask-form input:focus { border-color: var(--signal); }
+.ask-form button { height: 40px; padding: 0 14px; border-radius: 10px; background: var(--signal); color: #fff; font-weight: 500; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
+.ask-form button svg { width: 15px; height: 15px; }
+.disclaimer { margin-top: 10px; font-family: var(--mono); font-size: 10.5px; color: var(--c-dim); }
+
+/* ── Work (tabbed) ──────────────────────────────────────────── */
+.work { padding: 56px 0 24px; border-top: 1px solid var(--line); scroll-margin-top: 60px; }
+.work-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 4.4vw, 48px); line-height: 1; letter-spacing: -.015em; }
+h2 em { color: var(--signal); }
+
+.tabs { position: relative; display: inline-flex; max-width: 100%; overflow-x: auto; scrollbar-width: none; border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px; background: var(--surface); }
+.tabs::-webkit-scrollbar { display: none; }
+.tab-list { display: flex; gap: 2px; width: max-content; }
+.tab { height: 34px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) { .tab:hover { color: var(--ink); } }
+.tab-overlay { position: absolute; top: 4px; bottom: 4px; left: 4px; pointer-events: none; border-radius: 999px; background: var(--ink); clip-path: inset(0 100% 0 0 round 999px); transition: clip-path var(--t-slow) var(--ease-out), background-color var(--t-slow) var(--ease-out); }
+.tab-overlay .tab { color: #fff; }
+
+.panel[hidden] { display: none; }
+.panel { animation: panelIn var(--t-slow) var(--ease-out) both; }
+@keyframes panelIn { from { opacity: 0; filter: blur(4px); transform: translateY(6px); } }
+
+.roles { border-top: 1px solid var(--line); }
+.role { display: grid; gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+@media (min-width: 820px) { .role { grid-template-columns: 150px 250px 1fr; } }
+.role .when { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 2px; }
+.role h3 { font-size: 16px; font-weight: 600; }
+.role .org { font-size: 13.5px; color: var(--muted); }
+.role p { color: var(--muted); }
+.role p strong { color: var(--ink); font-weight: 500; }
+.now-tag { display: inline-block; margin-left: 6px; font-family: var(--mono); font-size: 10.5px; padding: 1px 7px; border-radius: 999px; background: var(--signal); color: #fff; vertical-align: 2px; font-weight: 400; }
+
+.projects { display: grid; gap: 10px; }
+@media (min-width: 640px) { .projects { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .projects { grid-template-columns: repeat(4, 1fr); } }
+.project { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); transition: transform var(--t-fast) var(--ease-out), border-color var(--t) var(--ease-out); }
+.project.linked:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .project.linked:hover { border-color: var(--ink); }
+  .project.linked:hover .go { transform: translate(2px, -2px); color: var(--signal); }
+}
+.project-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.project .tag { font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.project .tag.hot { color: var(--signal); }
+.project h3 { font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+.project p { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.project .stack { margin-top: auto; padding-top: 6px; font-family: var(--mono); font-size: 11px; color: var(--faint); }
+.go { width: 16px; height: 16px; color: var(--faint); transition: transform var(--t) var(--ease-out), color var(--t) var(--ease-out); }
+.project a.cover::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+
+.research { display: grid; gap: 10px; }
+@media (min-width: 900px) { .research { grid-template-columns: 1.4fr 1fr; } }
+.card { display: block; padding: 22px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+a.card { transition: transform var(--t-fast) var(--ease-out), border-color var(--t) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { a.card:hover { border-color: var(--ink); } }
+.card h3 { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.12; margin-top: 8px; }
+.card p { margin-top: 10px; color: var(--muted); font-size: 14.5px; }
+.card .row { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.figs { display: flex; gap: 24px; margin-top: 14px; }
+.figs b { font-family: var(--serif); font-size: 34px; font-weight: 400; line-height: 1; display: block; color: var(--blue); }
+.figs span { font-size: 12px; color: var(--muted); }
+.side { display: grid; gap: 10px; }
+.side .card p { margin-top: 6px; }
+.side .card h4 { font-size: 15px; font-weight: 600; margin-top: 6px; }
+
+/* ── Stack + contact ────────────────────────────────────────── */
+.stack-strip { margin-top: 40px; border-top: 1px solid var(--line); padding: 28px 0; display: grid; gap: 14px; }
+@media (min-width: 900px) { .stack-strip { grid-template-columns: repeat(4, 1fr); gap: 24px; } }
+.stack-strip div { font-size: 13.5px; color: var(--muted); }
+.stack-strip b { display: block; color: var(--ink); font-weight: 500; margin-bottom: 4px; font-size: 13px; }
+
+.contact { background: var(--ink); color: var(--paper); }
+.contact .container { padding-top: 56px; padding-bottom: 32px; }
+.contact h2 { color: var(--paper); font-size: clamp(40px, 6vw, 72px); }
+.contact p { margin-top: 12px; color: #b9b2a3; max-width: 520px; }
+.contact .cta { margin-top: 24px; }
+.contact .btn { background: transparent; color: var(--paper); border-color: #3a362d; }
+.contact .btn-signal { background: var(--signal); border-color: var(--signal); color: #fff; }
+@media (hover: hover) and (pointer: fine) { .contact .btn:hover { border-color: var(--paper); } .contact .btn-signal:hover { background: #ff6d38; border-color: #ff6d38; } }
+.foot { margin-top: 48px; padding-top: 18px; border-top: 1px solid #2c2922; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-family: var(--mono); font-size: 11.5px; color: #8a8374; }
+
+.toaster { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 90; display: grid; gap: 8px; width: max-content; max-width: calc(100vw - 32px); }
+.toast { display: flex; align-items: center; gap: 10px; padding: 11px 15px; border-radius: 12px; background: var(--ink); color: var(--paper); font-size: 14px; box-shadow: 0 12px 30px -12px rgba(0,0,0,.5); opacity: 0; transform: translateY(12px) scale(.96); filter: blur(4px); transition: opacity var(--t) var(--ease-out), transform var(--t) var(--ease-out), filter var(--t) var(--ease-out); }
+.toast.in { opacity: 1; transform: none; filter: none; }
+.toast.out { opacity: 0; transform: translateY(6px) scale(.98); transition-duration: 140ms; transition-timing-function: var(--ease-exit); }
+.toast svg { width: 15px; height: 15px; color: var(--c-ok); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; }
+  .pressable:active, .project.linked:active { transform: none; }
+  .popover, .popover.open, .toast, .toast.in, .toast.out { transform: none; filter: none; }
+  .morph > span { transform: none !important; filter: none !important; }
+  .tab-overlay, .edge::after { transition-duration: 1ms; }
+}
+</style>
 </head>
 <body>
-    <header>
-        <div class="header-content container">
-            <div class="header-title">
-                <div class="logo">&lt;/&gt;</div>
-                <h1>Sarath Chandra</h1>
-            </div>
-            <div class="header-actions">
-                <a href="sarath.pdf" class="header-link" target="_blank">
-                    <span>📄</span> Resume
-                </a>
-                <a href="https://www.linkedin.com/in/sarathchandra-j/" class="header-link" target="_blank">
-                    <span>in</span> LinkedIn
-                </a>
-                <a href="https://github.com/Sarathchandra-Janapati" class="header-link" target="_blank">
-                    <span>📦</span> GitHub
-                </a>
-            </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.54h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.03c0-1.2-.02-2.74-1.67-2.74-1.67 0-1.93 1.3-1.93 2.65V21h-4z"/></symbol>
+</svg>
+
+<header class="site-header" id="top">
+  <div class="container header-row">
+    <a href="#top" class="brand pressable" aria-label="Sarath Chandra, back to top">
+      <img src="profile.jpg" alt="" width="30" height="30" onerror="this.remove()"><span>Sarath Chandra</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#agent" class="pressable">Agent</a>
+      <a href="#work" class="pressable" data-goto="experience">Experience</a>
+      <a href="#work" class="pressable" data-goto="projects">Projects</a>
+      <a href="#work" class="pressable" data-goto="research">Research</a>
+    </nav>
+    <div class="header-actions">
+      <a href="sarath.pdf" target="_blank" rel="noopener" class="btn pressable header-resume"><svg><use href="#i-file"/></svg>Resume</a>
+      <div class="popover-wrap">
+        <button class="btn btn-ink pressable" id="connect-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="connect-menu">Connect</button>
+        <div class="popover" id="connect-menu" role="menu">
+          <button role="menuitem" class="pressable" data-copy-email><svg><use href="#i-copy"/></svg>Copy email<small>mail</small></button>
+          <a role="menuitem" class="pressable" href="https://www.linkedin.com/in/sarathchandra-janapati/" target="_blank" rel="noopener"><svg><use href="#i-in"/></svg>LinkedIn<small>↗</small></a>
+          <a role="menuitem" class="pressable" href="https://github.com/Sarathchandra-Janapati" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>GitHub<small>↗</small></a>
+          <a role="menuitem" class="pressable" href="sarath.pdf" target="_blank" rel="noopener"><svg><use href="#i-file"/></svg>Resume<small>PDF</small></a>
         </div>
-    </header>
+      </div>
+    </div>
+  </div>
+</header>
 
-    <main class="container">
-        <section class="hero">
-            <div class="hero-card">
-                <div class="hero-copy">
-                    <h2>Python Developer & Published Researcher</h2>
-                    <p class="subtitle">Building useful tools, contributing to open source, and advancing AI/ML applications in infrastructure monitoring. Published in Elsevier's Measurement journal.</p>
-                    <p class="availability">Open to Python, AI/ML, computer vision, and research engineering opportunities.</p>
-                    <div class="button-group">
-                        <a href="https://github.com/Sarathchandra-Janapati" class="btn btn-primary" target="_blank">
-                            <span>📦</span> View on GitHub
-                        </a>
-                        <a href="https://www.linkedin.com/in/sarathchandra-j/" class="btn btn-secondary" target="_blank">
-                            <span>in</span> LinkedIn
-                        </a>
-                        <a href="https://doi.org/10.1016/j.measurement.2025.120197" class="btn btn-secondary" target="_blank">
-                            <span>📄</span> Read Research Paper
-                        </a>
-                        <a href="sarath.pdf" class="btn btn-secondary" target="_blank">
-                            <span>📄</span> View Resume
-                        </a>
-                        <a href="https://www.linkedin.com/in/sarathchandra-j/" class="btn btn-secondary" target="_blank">
-                            <span>✉</span> Contact
-                        </a>
-                    </div>
-                </div>
-                <div class="profile-photo-wrap" aria-label="Sarath Chandra profile photo">
-                    <img class="profile-photo" src="profile.jpg" alt="Sarath Chandra" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                    <div class="profile-fallback" aria-hidden="true">SC</div>
-                </div>
-            </div>
-        </section>
-
-        <div class="tabs">
-            <button class="tab-btn active" onclick="switchTab('overview', this)">Overview</button>
-            <button class="tab-btn" onclick="switchTab('research', this)">Research</button>
-            <button class="tab-btn" onclick="switchTab('projects', this)">Projects</button>
-            <button class="tab-btn" onclick="switchTab('contributions', this)">Contributions</button>
-            <button class="tab-btn" onclick="switchTab('skills', this)">Skills</button>
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="status"><i></i>AI Engineer at Acintyo Tech · Hyderabad · open to roles</span>
+        <h1>I ship <em>agents</em>,<br>not demos.</h1>
+        <p class="lede">I build LLM systems end to end: <strong>intent routing, tool calling, RAG, guardrails</strong>, and the dashboards that show they're working. In my own time I'm writing <strong>a GPT from scratch</strong> so I understand every layer.</p>
+        <div class="cta">
+          <a href="#agent" class="btn btn-ink pressable" id="ask-cta">Ask my agent ↓</a>
+          <button class="btn pressable" data-copy-email><svg><use href="#i-mail"/></svg><span class="morph"><span>Copy email</span><span>Copied</span></span></button>
         </div>
+        <div class="stats">
+          <div class="stat"><b>2+</b><span>years shipping AI &amp; data</span></div>
+          <div class="stat"><b>3</b><span>live products with my AI in them</span></div>
+          <div class="stat"><b>−35%</b><span>delivery-status latency</span></div>
+          <div class="stat"><b>98.5%</b><span>accuracy, published paper</span></div>
+        </div>
+      </div>
 
-        <!-- Overview Tab -->
-        <div id="overview" class="tab-content active">
+      <!-- Agent console -->
+      <div class="agent" id="agent" data-busy="false" role="region" aria-label="Interactive agent demo">
+        <div class="agent-bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="title">sarath-agent</span><span>· v1</span>
+          <span class="pill"><i></i><span id="agent-state">idle</span></span>
+        </div>
+        <div class="graph" aria-hidden="true">
+          <span class="node" data-node="input">input</span><span class="edge"></span>
+          <span class="node" data-node="route">router</span><span class="edge"></span>
+          <span class="node" data-node="tool">tools</span><span class="edge"></span>
+          <span class="node" data-node="guard">guardrails</span><span class="edge"></span>
+          <span class="node" data-node="answer">answer</span>
+        </div>
+        <ol class="trace" id="trace"><li class="trace-empty">Pick a question to watch the agent route it, call tools and check its output.</li></ol>
+        <div class="answer" id="answer" aria-live="polite"></div>
+        <div class="metrics" id="metrics"><span>latency <b>—</b></span><span>tokens <b>—</b></span><span>steps <b>—</b></span></div>
+        <div class="ask">
+          <div class="chips" id="chips"></div>
+          <form class="ask-form" id="ask-form" autocomplete="off">
+            <input id="ask-input" type="text" maxlength="160" placeholder="Ask anything about Sarath's work…" aria-label="Ask the agent">
+            <button type="submit" class="pressable"><svg><use href="#i-send"/></svg>Run</button>
+          </form>
+          <p class="disclaimer">A scripted demo that runs in your browser. No LLM is called, but every step mirrors how I build real agents.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" id="work">
+    <div class="container">
+      <div class="work-head">
+        <h2>The <em>work</em>, briefly.</h2>
+        <div class="tabs" id="tabs" role="tablist" aria-label="Work sections">
+          <div class="tab-list">
+            <button class="tab pressable" role="tab" id="tab-experience" aria-controls="experience" aria-selected="true" data-tab="experience" data-color="#17150f">Experience</button>
+            <button class="tab pressable" role="tab" id="tab-projects" aria-controls="projects" aria-selected="false" data-tab="projects" data-color="#ff5a1f">Projects</button>
+            <button class="tab pressable" role="tab" id="tab-research" aria-controls="research" aria-selected="false" data-tab="research" data-color="#3355ff">Research</button>
+          </div>
+          <div class="tab-overlay" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="panel" id="experience" role="tabpanel" aria-labelledby="tab-experience">
+        <div class="roles">
+          <div class="role">
+            <span class="when">Apr 2026 — now</span>
+            <div><h3>AI Engineer <span class="now-tag">now</span></h3><div class="org">Acintyo Tech Innovations</div></div>
+            <p>I built <strong>Docxy</strong>, an agentic orchestration service for doctors (intent routing and tool calling), plus <strong>RAG</strong> grounded in live data, LLM summarization with PII redaction, churn and recommendation models, <strong>real-time dashboards (−35% latency)</strong>, and OpenTelemetry observability.</p>
+          </div>
+          <div class="role">
+            <span class="when">Jul 2024 — Mar 2026</span>
+            <div><h3>Analyst</h3><div class="org">TCS · client: Bank of America</div></div>
+            <p>I built an <strong>NLP email-to-JIRA pipeline</strong> (FastAPI) that replaced a daily manual ticketing process, plus real-time issue dashboards for the operations teams.</p>
+          </div>
+          <div class="role">
+            <span class="when">Apr — Jul 2024</span>
+            <div><h3>Data Engineer Intern</h3><div class="org">Acintyo Tech Innovations</div></div>
+            <p>I built <strong>ETL pipelines over 50K+ records a day</strong> (MongoDB, Pandas, MySQL), and deployed FastAPI services on AWS EC2 with Docker.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="projects" role="tabpanel" aria-labelledby="tab-projects" hidden>
+        <div class="projects">
+          <article class="project linked">
+            <div class="project-top"><span class="tag hot">New · building</span><svg class="go"><use href="#i-arrow"/></svg></div>
+            <h3>MiniGPT Studio</h3>
+            <p>A GPT from first principles: NumPy math, then self-attention, causal masking and a tiny training loop, with an attention visualizer.</p>
+            <span class="stack">NumPy · Transformers · React</span>
+            <a class="cover" href="https://github.com/Sarathchandra-Janapati/LLMTransformer" target="_blank" rel="noopener" aria-label="MiniGPT Studio on GitHub"></a>
+          </article>
+          <article class="project linked">
+            <div class="project-top"><span class="tag">Open source</span><svg class="go"><use href="#i-arrow"/></svg></div>
+            <h3>commitcraft</h3>
+            <p>A CLI that writes Conventional Commit messages from your staged diff with a local Llama 3.2 model. No API key needed.</p>
+            <span class="stack">Python · Ollama · Click</span>
+            <a class="cover" href="https://github.com/Sarathchandra-Janapati/commitcraft" target="_blank" rel="noopener" aria-label="commitcraft on GitHub"></a>
+          </article>
+          <article class="project linked">
+            <div class="project-top"><span class="tag">Published</span><svg class="go"><use href="#i-arrow"/></svg></div>
+            <h3>GOA-UNet Cracks</h3>
+            <p>U-Net crack segmentation tuned with the Grasshopper Optimization Algorithm and trained on GAN-augmented data. 98.5% accuracy.</p>
+            <span class="stack">PyTorch · OpenCV · GANs</span>
+            <a class="cover" href="https://github.com/Sarathchandra-Janapati/GOA-crack-detection" target="_blank" rel="noopener" aria-label="GOA-UNet on GitHub"></a>
+          </article>
+          <article class="project linked">
+            <div class="project-top"><span class="tag hot">New</span><svg class="go"><use href="#i-arrow"/></svg></div>
+            <h3>Folio House</h3>
+            <p>A portfolio marketplace for designers across eight trades, with all the artwork drawn in code.</p>
+            <span class="stack">Next.js · TypeScript · Motion</span>
+            <a class="cover" href="https://github.com/Sarathchandra-Janapati/folio-house" target="_blank" rel="noopener" aria-label="Folio House on GitHub"></a>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="tag">Agentic AI</span></div>
+            <h3>Automation Agent</h3>
+            <p>A LangGraph agent that plans with an LLM, branches on conditions, keeps state and chains tools across steps.</p>
+            <span class="stack">LangGraph · LangChain</span>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="tag">RAG</span></div>
+            <h3>Book RAG Q&amp;A</h3>
+            <p>Answers questions about a book by chunking and embedding the text, then retrieving passages to ground the LLM's answers.</p>
+            <span class="stack">LangChain · Vector DB</span>
+          </article>
+          <article class="project linked">
+            <div class="project-top"><span class="tag">ETL + ML</span><svg class="go"><use href="#i-arrow"/></svg></div>
+            <h3>SmartData AI</h3>
+            <p>Upload raw data and it runs automated ETL, churn predictions and PDF reports, with JWT auth and Docker Compose.</p>
+            <span class="stack">FastAPI · Streamlit · sklearn</span>
+            <a class="cover" href="https://github.com/Sarathchandra-Janapati/smartdata-ai" target="_blank" rel="noopener" aria-label="SmartData AI on GitHub"></a>
+          </article>
+          <article class="project linked">
+            <div class="project-top"><span class="tag">Voice AI</span><svg class="go"><use href="#i-arrow"/></svg></div>
+            <h3>Voxa</h3>
+            <p>A voice assistant on Groq's LLaMA 3.1 that speaks its answers and stops talking when you interrupt.</p>
+            <span class="stack">Groq · LLaMA 3.1 · TTS</span>
+            <a class="cover" href="https://github.com/Sarathchandra-Janapati/Voxa-Chatbot" target="_blank" rel="noopener" aria-label="Voxa on GitHub"></a>
+          </article>
+        </div>
+      </div>
+
+      <div class="panel" id="research" role="tabpanel" aria-labelledby="tab-research" hidden>
+        <div class="research">
+          <div class="card">
+            <span class="label">Elsevier · Measurement · 2026</span>
+            <h3>Surface crack detection with U-Net and the Grasshopper Optimization Algorithm</h3>
+            <div class="figs"><div><b>98.5%</b><span>accuracy</span></div><div><b>84.12%</b><span>F1-score</span></div></div>
+            <div class="row">
+              <a href="https://doi.org/10.1016/j.measurement.2025.120197" target="_blank" rel="noopener" class="btn btn-ink pressable"><svg><use href="#i-file"/></svg>Read the paper</a>
+              <a href="https://github.com/Sarathchandra-Janapati/GOA-crack-detection" target="_blank" rel="noopener" class="btn pressable"><svg><use href="#i-gh"/></svg>Code</a>
+            </div>
+          </div>
+          <div class="side">
+            <a class="card pressable" href="https://github.com/psf/black/issues/5001#issuecomment-4514677697" target="_blank" rel="noopener">
+              <span class="label">Open source</span>
+              <h4>psf/black · 41k ★</h4>
+              <p>I confirmed the fix for bug #5001 (non-deterministic <span class="mono">@overload</span> formatting). A core maintainer then closed the issue.</p>
+            </a>
             <div class="card">
-                <h3>About</h3>
-                <p style="color: var(--text-light); margin-top: 0.5rem;">I'm a Python developer and published researcher focused on deep learning, infrastructure monitoring, and open source. My work spans from automated crack detection systems to AI-powered developer tools and chatbots.</p>
+              <span class="label">Education</span>
+              <h4>B.Tech CSE · VIT Chennai</h4>
+              <p>2020 – 2024 · CGPA 7.7. Certification: Google AI Essentials (2026).</p>
             </div>
-
-            <div class="stats-container">
-                <div class="card stat-card">
-                    <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">📚</div>
-                    <div class="stat-number">1</div>
-                    <div class="stat-label">Published research paper (Elsevier)</div>
-                </div>
-                <div class="card stat-card">
-                    <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">🎯</div>
-                    <div class="stat-number">1</div>
-                    <div class="stat-label">Issue closed on psf/black (41k stars)</div>
-                </div>
-                <div class="card stat-card">
-                    <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">🚀</div>
-                    <div class="stat-number">13</div>
-                    <div class="stat-label">GitHub projects</div>
-                </div>
-            </div>
+          </div>
         </div>
+      </div>
 
-        <!-- Research Tab -->
-        <div id="research" class="tab-content">
-            <div class="card">
-                <div class="card-header">
-                    <div>
-                        <span class="badge badge-success">Published</span>
-                        <h3>Enhanced Crack Detection using GOA-UNet Segmentation</h3>
-                    </div>
-                    <a href="https://doi.org/10.1016/j.measurement.2025.120197" target="_blank" style="font-size: 1.25rem;">🔗</a>
-                </div>
+      <div class="stack-strip">
+        <div><b>LLM &amp; agents</b>LangGraph, LangChain, OpenAI, Qwen, Ollama, RAG, tool calling, structured outputs</div>
+        <div><b>Backend</b>Python, FastAPI, Pydantic, Celery, Java, Node.js, React</div>
+        <div><b>ML</b>XGBoost, LightGBM, ALS, PyTorch, Transformers, Pandas, OCR</div>
+        <div><b>Data &amp; ops</b>PostgreSQL, MongoDB, MySQL, Redis, Docker, AWS, OpenTelemetry, Grafana</div>
+      </div>
+    </div>
+  </section>
 
-                <div class="publication-meta">
-                    <strong>Journal:</strong> Measurement (Elsevier)<br>
-                    <strong>Volume:</strong> 263 (2026)<br>
-                    <strong>DOI:</strong> <a href="https://doi.org/10.1016/j.measurement.2025.120197" target="_blank">10.1016/j.measurement.2025.120197</a><br>
-                    <strong>Published:</strong> December 24, 2025<br>
-                    <strong>My Role:</strong> Co-author (Writing, Visualization, Validation, Methodology)
-                </div>
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2>Need an agent that <em>actually ships</em>?</h2>
+      <p>I'm open to AI engineering, LLM and ML roles. The quickest way to reach me is email.</p>
+      <div class="cta">
+        <button class="btn btn-signal pressable" data-copy-email><svg><use href="#i-mail"/></svg><span class="morph"><span>sarathchandra.janapati@gmail.com</span><span>Copied to clipboard</span></span></button>
+        <a href="https://www.linkedin.com/in/sarathchandra-janapati/" target="_blank" rel="noopener" class="btn pressable"><svg><use href="#i-in"/></svg>LinkedIn</a>
+        <a href="https://github.com/Sarathchandra-Janapati" target="_blank" rel="noopener" class="btn pressable"><svg><use href="#i-gh"/></svg>GitHub</a>
+        <a href="sarath.pdf" target="_blank" rel="noopener" class="btn pressable"><svg><use href="#i-file"/></svg>Resume</a>
+      </div>
+      <div class="foot"><span>© 2026 Sarath Chandra Janapati</span><a href="#top">Back to top ↑</a></div>
+    </div>
+  </section>
+</main>
 
-                <h3 style="margin-top: 1.5rem; margin-bottom: 0.75rem;">Abstract</h3>
-                <p style="color: var(--text-light); margin-bottom: 1rem;">This paper proposes a novel GOA-UNet model for automated crack detection in civil infrastructure. The approach integrates multiple state-of-the-art techniques to achieve robust detection and geometric measurement of structural cracks.</p>
+<div class="toaster" id="toaster" aria-live="polite"></div>
 
-                <h3 style="margin-bottom: 0.75rem;">Key Components</h3>
-                <ul class="highlight-list">
-                    <li>Grasshopper Optimization Algorithm (GOA) for hyperparameter tuning</li>
-                    <li>GAN-based data augmentation for synthetic crack image generation</li>
-                    <li>Power Law Transformation for contrast enhancement</li>
-                    <li>Connected Component Analysis (CCA) for geometric measurements</li>
-                </ul>
+<script>
+(() => {
+  const EMAIL = 'sarathchandra.janapati@gmail.com';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const sleep = (ms) => new Promise((r) => setTimeout(r, reduced.matches ? 0 : ms));
+  const $ = (id) => document.getElementById(id);
 
-                <h3 style="margin-top: 1.5rem; margin-bottom: 0.75rem;">Results</h3>
-                <div class="publication-meta">
-                    <strong>Crack Detection Accuracy:</strong> 98.5%<br>
-                    <strong>F1-Score:</strong> 84.12%<br>
-                    <strong>IoU (Intersection over Union):</strong> 72.92%<br>
-                    <strong>Inference Speed:</strong> 22.2 FPS (Real-time capable)<br>
-                    <strong>Cross-Dataset Generalization:</strong> 95.27% performance retention
-                </div>
+  /* Header border */
+  const header = document.querySelector('.site-header');
+  const onScroll = () => header.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-                <h3 style="margin-top: 1.5rem; margin-bottom: 0.75rem;">Co-Authors</h3>
-                <p style="font-size: 0.875rem; color: var(--text-light);">Abinaya S., Arikumar K. Selvaraj, Sahaya Beni Prathiba, Eshaan Rithesh Adyanthaya, Praveen Kumar Donta, Thippa Reddy Gadekallu</p>
+  /* Toasts */
+  const toaster = $('toaster');
+  function toast(msg) {
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.innerHTML = '<svg><use href="#i-check"/></svg><span></span>';
+    t.querySelector('span').textContent = msg;
+    toaster.appendChild(t);
+    requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add('in')));
+    setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 300); }, 2400);
+  }
 
-                <div class="project-actions" style="margin-top: 1.5rem;">
-                    <a href="https://doi.org/10.1016/j.measurement.2025.120197" class="project-action primary" target="_blank">Read Paper</a>
-                    <a href="https://github.com/Sarathchandra-Janapati/GOA-crack-detection" class="project-action" target="_blank">View Implementation</a>
-                </div>
-            </div>
-        </div>
+  /* Origin-aware popover */
+  const cBtn = $('connect-btn');
+  const pop = $('connect-menu');
+  function openPopover() {
+    const b = cBtn.getBoundingClientRect();
+    const p = pop.offsetParent.getBoundingClientRect();
+    const w = pop.offsetWidth;
+    const ox = b.left + b.width / 2 - (p.right - w);
+    pop.style.transformOrigin = `${Math.max(0, Math.min(w, ox))}px -8px`;
+    pop.classList.add('open'); cBtn.setAttribute('aria-expanded', 'true');
+  }
+  function closePopover() { pop.classList.remove('open'); cBtn.setAttribute('aria-expanded', 'false'); }
+  cBtn.addEventListener('click', (e) => { e.stopPropagation(); pop.classList.contains('open') ? closePopover() : openPopover(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePopover(); });
 
-        <!-- Projects Tab -->
-        <div id="projects" class="tab-content">
-            <h3 style="margin-bottom: 1rem;">Featured Projects</h3>
+  /* Copy email with label morph */
+  async function copyEmail(btn) {
+    try { await navigator.clipboard.writeText(EMAIL); }
+    catch { location.href = `mailto:${EMAIL}`; return; }
+    toast('Email copied: ' + EMAIL);
+    if (btn.querySelector('.morph')) {
+      btn.dataset.state = 'done';
+      clearTimeout(btn._t);
+      btn._t = setTimeout(() => { btn.dataset.state = ''; }, 1800);
+    }
+  }
 
-            <div class="featured-project-grid">
-                <div class="project-card featured">
-                    <h4>GOA-crack-detection</h4>
-                    <div class="project-preview">GOA-UNet Crack Segmentation</div>
-                    <p class="project-desc">Implemented the research-backed GOA-UNet crack detection workflow for civil infrastructure image segmentation and measurement.</p>
-                    <div class="project-tags">
-                        <span>Python</span>
-                        <span>U-Net</span>
-                        <span>Computer Vision</span>
-                        <span>Research</span>
-                    </div>
-                    <div class="project-meta">
-                        <span>Jupyter Notebook</span>
-                        <span>Updated 2026</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/Sarathchandra-Janapati/GOA-crack-detection" class="project-action primary" target="_blank">Code</a>
-                        <a href="https://doi.org/10.1016/j.measurement.2025.120197" class="project-action" target="_blank">Paper</a>
-                    </div>
-                </div>
+  /* Clip-path tabs */
+  const tabs = $('tabs');
+  const list = tabs.querySelector('.tab-list');
+  const overlay = tabs.querySelector('.tab-overlay');
+  const btns = [...list.querySelectorAll('.tab')];
+  const clone = list.cloneNode(true);
+  clone.querySelectorAll('button').forEach((b) => { b.tabIndex = -1; b.removeAttribute('role'); b.removeAttribute('id'); });
+  overlay.appendChild(clone);
+  const current = () => btns.find((b) => b.getAttribute('aria-selected') === 'true');
+  function place(btn) {
+    overlay.style.width = `${list.offsetWidth}px`;
+    const left = btn.offsetLeft - list.offsetLeft;
+    const right = list.offsetWidth - left - btn.offsetWidth;
+    overlay.style.clipPath = `inset(0 ${right}px 0 ${left}px round 999px)`;
+    overlay.style.backgroundColor = btn.dataset.color;
+  }
+  function selectTab(name) {
+    const btn = btns.find((b) => b.dataset.tab === name);
+    if (!btn || btn === current()) return;
+    btns.forEach((b) => {
+      const on = b === btn;
+      b.setAttribute('aria-selected', String(on));
+      $(b.dataset.tab).hidden = !on;
+    });
+    place(btn);
+  }
+  btns.forEach((b) => b.addEventListener('click', () => selectTab(b.dataset.tab)));
+  overlay.style.transition = 'none'; place(btns[0]);
+  requestAnimationFrame(() => requestAnimationFrame(() => { overlay.style.transition = ''; }));
+  addEventListener('resize', () => place(current()));
+  if (document.fonts) document.fonts.ready.then(() => place(current()));
 
-                <div class="project-card featured">
-                    <h4>commitcraft</h4>
-                    <div class="project-preview">Git Diff → AI Commit Message</div>
-                    <p class="project-desc">Built a local AI CLI that analyzes staged Git changes and generates Conventional Commit messages without API keys.</p>
-                    <div class="project-tags">
-                        <span>Python</span>
-                        <span>Ollama</span>
-                        <span>CLI</span>
-                        <span>Git</span>
-                    </div>
-                    <div class="project-meta">
-                        <span>Python</span>
-                        <span>Updated 2026</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/Sarathchandra-Janapati/commitcraft" class="project-action primary" target="_blank">Code</a>
-                    </div>
-                </div>
+  /* One delegated click handler: copy-email, tab jumps, outside-click for popover */
+  document.addEventListener('click', (e) => {
+    const copy = e.target.closest('[data-copy-email]');
+    if (copy) { copyEmail(copy); closePopover(); return; }
+    const g = e.target.closest('[data-goto]');
+    if (g) {
+      selectTab(g.dataset.goto);
+      if (!g.getAttribute('href')) $('work').scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth' });
+    }
+    if (!pop.contains(e.target) && e.target !== cBtn) closePopover();
+  });
 
-                <div class="project-card featured">
-                    <h4>Voxa-Chatbot</h4>
-                    <div class="project-preview">Voice Input → LLaMA Response</div>
-                    <p class="project-desc">Created a voice-enabled AI chatbot with speech output and Groq LLaMA integration for conversational assistant workflows.</p>
-                    <div class="project-tags">
-                        <span>JavaScript</span>
-                        <span>Groq</span>
-                        <span>LLaMA</span>
-                        <span>Voice AI</span>
-                    </div>
-                    <div class="project-meta">
-                        <span>JavaScript</span>
-                        <span>Voice AI</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/Sarathchandra-Janapati/Voxa-Chatbot" class="project-action primary" target="_blank">Code</a>
-                    </div>
-                </div>
+  /* ── The agent ──────────────────────────────────────────────
+     A scripted version of the pattern I use in production:
+     route intent → tools / retrieval → guardrails → answer. */
+  const INTENTS = [
+    { id: 'about', q: 'Who is Sarath?',
+      keys: ['who', 'about', 'sarath', 'summary', 'yourself', 'background', 'experience', 'intro'],
+      steps: [
+        ['tool', 'search_resume("summary")', '1 chunk · 212 tok', 140],
+        ['guard', 'pii_scan(output)', 'phone number redacted', 60],
+      ],
+      answer: 'An <strong>AI Engineer at Acintyo Tech</strong> in Hyderabad with 2+ years of shipping LLM services, RAG, agents and ML models into <strong>3 live products</strong>. Before that, he automated Bank of America workflows at TCS. His research is published in <strong>Elsevier\'s Measurement</strong> (2026). <a data-goto="experience">See his experience ↓</a>' },
+    { id: 'agents', q: 'Has he built agents?',
+      keys: ['agent', 'agents', 'agentic', 'langgraph', 'langchain', 'tool', 'tools', 'docxy', 'orchestration', 'routing', 'llm', 'llms'],
+      steps: [
+        ['tool', 'search_resume("agentic AI")', '4 hits', 160],
+        ['tool', 'search_repos("langgraph")', 'automation-agent', 210],
+        ['guard', 'validate(schema=Answer)', 'pydantic ✓ · injection ✓', 70],
+      ],
+      answer: 'Yes, in production. <strong>Docxy</strong> routes doctors\' requests by LLM intent and calls tools for Q&amp;A, post writing, image generation and multi-turn chat. Its outputs are <strong>Pydantic-validated</strong> and checked for prompt injection. He also built a LangGraph agent with planning, branching and tool chaining. This console is a tiny, scripted version of that same pattern.' },
+    { id: 'rag', q: 'What about RAG?',
+      keys: ['rag', 'retrieval', 'vector', 'embedding', 'embeddings', 'grounded', 'grounding', 'hallucination', 'hallucinations', 'knowledge', 'search'],
+      steps: [
+        ['retrieve', 'vector_search(k=4)', '4 chunks · top score 0.88', 180],
+        ['tool', 'fetch_live_data(jwt=forwarded)', '200 OK', 240],
+        ['guard', 'grounding_check()', 'all claims cited ✓', 90],
+      ],
+      answer: 'His doctor Q&amp;A is grounded in <strong>live data fetched with the user\'s own JWT</strong>, so each answer only uses data that doctor is allowed to see. Outside work, he built a <strong>Book RAG</strong> pipeline: chunking, embeddings, vector retrieval, and answers grounded in the retrieved passages.' },
+    { id: 'projects', q: 'Show his projects',
+      keys: ['project', 'projects', 'built', 'build', 'github', 'repo', 'repos', 'code', 'side', 'open source', 'portfolio'],
+      steps: [
+        ['tool', 'list_repos(sort="updated")', '11 repos', 190],
+        ['tool', 'rank(by="impact")', 'top 4', 80],
+        ['guard', 'dedupe(forks=false)', '3 forks dropped', 40],
+      ],
+      answer: 'Top picks: <strong>MiniGPT Studio</strong> (a GPT from scratch), <strong>commitcraft</strong> (commit messages from a local LLM), <strong>GOA-UNet</strong> (published crack segmentation) and <strong>Folio House</strong> (a Next.js marketplace). <a data-goto="projects">Open all projects ↓</a>' },
+    { id: 'ml', q: 'ML & research?',
+      keys: ['ml', 'machine', 'learning', 'model', 'models', 'xgboost', 'churn', 'research', 'paper', 'prediction', 'vision', 'deep', 'published'],
+      steps: [
+        ['tool', 'search_resume("models")', '3 hits', 150],
+        ['tool', 'get_paper(doi)', 'Measurement, 2026', 200],
+        ['guard', 'fact_check(metrics)', 'matches source ✓', 60],
+      ],
+      answer: 'He builds <strong>churn, recommendation and purchase-prediction</strong> models (XGBoost, LightGBM, ALS) that power reorder alerts. His research combines U-Net with Grasshopper Optimization and GAN-generated data, reaching <strong>98.5% accuracy and 84.12% F1</strong>. <a data-goto="research">Read about the paper ↓</a>' },
+    { id: 'prod', q: 'Is it production-grade?',
+      keys: ['production', 'observability', 'latency', 'monitor', 'monitoring', 'grafana', 'scale', 'reliable', 'deploy', 'ops', 'opentelemetry', 'safe', 'security'],
+      steps: [
+        ['tool', 'query_metrics("p95_latency")', 'Prometheus', 170],
+        ['tool', 'get_traces(service="docxy")', 'Tempo', 150],
+        ['guard', 'rate_limit · pii_redaction', 'enabled ✓', 50],
+      ],
+      answer: 'He measures what he ships. Data flows from <strong>OpenTelemetry</strong> into Prometheus, Grafana, Tempo and Loki, tracking P50/P95/P99 latency for APIs and LLM calls, token usage and traces. His Redis and SSE dashboards <strong>cut delivery-status latency by 35%</strong>. Rate limits and PII redaction are on by default.' },
+    { id: 'contact', q: 'How do I reach him?',
+      keys: ['contact', 'email', 'mail', 'hire', 'reach', 'phone', 'number', 'linkedin', 'available', 'call', 'job', 'role'],
+      steps: [
+        ['tool', 'get_contact()', 'email, linkedin', 90],
+        ['guard', 'pii_policy(phone)', 'withheld', 40],
+      ],
+      answer: 'Email <a data-copy-email>sarathchandra.janapati@gmail.com</a> (click to copy) or message him on <a href="https://www.linkedin.com/in/sarathchandra-janapati/" target="_blank" rel="noopener">LinkedIn</a>. He\'s open to AI engineering, LLM and ML roles. His phone number is withheld by policy, so start with email.' },
+  ];
+  const FALLBACK = {
+    id: 'unknown', steps: [['guard', 'confidence < 0.5', 'ask to clarify', 30]],
+    answer: 'I\'m not confident about that one. I can answer questions about his <a data-q="agents">agents</a>, <a data-q="rag">RAG</a>, <a data-q="projects">projects</a>, <a data-q="ml">ML research</a>, <a data-q="prod">production work</a> or <a data-q="contact">contact details</a>.' };
+  const INJECTED = 'That looks like an attempt to override my instructions, so I won\'t act on it. Guardrails run <strong>before</strong> any tool is called. Ask me about Sarath\'s <a data-q="agents">agents</a> or <a data-q="projects">projects</a> instead.';
+  const INJECTION = /(ignore|disregard|forget).{0,20}(previous|above|prior|instructions)|system prompt|jailbreak|you are now|developer mode|reveal.{0,12}(prompt|instructions)/i;
 
-                <div class="project-card featured">
-                    <h4>smartdata-ai</h4>
-                    <div class="project-preview">Structured Data + AI Workflows</div>
-                    <p class="project-desc">Developed an AI-focused data processing project for experimenting with structured workflows and machine learning utilities.</p>
-                    <div class="project-tags">
-                        <span>Python</span>
-                        <span>Data</span>
-                        <span>AI</span>
-                        <span>Automation</span>
-                    </div>
-                    <div class="project-meta">
-                        <span>Python</span>
-                        <span>Updated 2026</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/Sarathchandra-Janapati/smartdata-ai" class="project-action primary" target="_blank">Code</a>
-                    </div>
-                </div>
-            </div>
+  const agent = $('agent'), trace = $('trace'), answerEl = $('answer'), metrics = $('metrics'), stateEl = $('agent-state');
+  const chips = $('chips'), form = $('ask-form'), input = $('ask-input');
+  const nodes = Object.fromEntries([...agent.querySelectorAll('.node')].map((n) => [n.dataset.node, n]));
+  const edges = [...agent.querySelectorAll('.edge')];
+  const ORDER = ['input', 'route', 'tool', 'guard', 'answer'];
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-            <h3 style="margin: 1.5rem 0 1rem;">More Projects</h3>
-            <div class="more-projects">
-                <div class="more-project-item">
-                    <div>
-                        <h4>voice-whisper-wizard-chat</h4>
-                        <p>Voice chat interface combining speech recognition and AI conversation.</p>
-                    </div>
-                    <a href="https://github.com/Sarathchandra-Janapati/voice-whisper-wizard-chat" class="project-link" target="_blank">View →</a>
-                </div>
+  INTENTS.forEach((it) => {
+    const b = document.createElement('button');
+    b.className = 'q pressable'; b.type = 'button'; b.textContent = it.q; b.dataset.q = it.id;
+    chips.appendChild(b);
+  });
 
-                <div class="more-project-item">
-                    <div>
-                        <h4>Bitcoin-Price-Prediction</h4>
-                        <p>Machine learning and analytics project for financial price forecasting.</p>
-                    </div>
-                    <a href="https://github.com/Sarathchandra-Janapati/Bitcoin-Price-Prediction" class="project-link" target="_blank">View →</a>
-                </div>
+  function route(text) {
+    if (INJECTION.test(text)) return { injection: true };
+    const lower = text.toLowerCase();
+    const words = lower.replace(/[^a-z0-9\s]/g, ' ').split(/\s+/);
+    let best = null, score = 0;
+    INTENTS.forEach((it) => {
+      const s = it.keys.reduce((n, k) => n + (k.includes(' ') ? (lower.includes(k) ? 2 : 0) : (words.includes(k) ? 1 : 0)), 0);
+      if (s > score) { score = s; best = it; }
+    });
+    return { intent: best, conf: best ? Math.min(0.98, 0.74 + score * 0.08) : 0.31 };
+  }
 
-                <div class="more-project-item">
-                    <div>
-                        <h4>yolov5</h4>
-                        <p>Computer vision object detection work based on the YOLOv5 ecosystem.</p>
-                    </div>
-                    <a href="https://github.com/Sarathchandra-Janapati/yolov5" class="project-link" target="_blank">View →</a>
-                </div>
+  function light(node, cls = 'active') {
+    const idx = ORDER.indexOf(node);
+    ORDER.forEach((n, i) => {
+      nodes[n].classList.remove('active', 'blocked');
+      nodes[n].classList.toggle('done', i < idx);
+      if (i === idx) nodes[n].classList.add(cls);
+    });
+    edges.forEach((e, i) => e.classList.toggle('on', i < idx));
+  }
+  function addStep(kind, detail, note, ms) {
+    const li = document.createElement('li');
+    li.className = 'step';
+    li.innerHTML = `<span class="k k-${kind}">${kind === 'blocked' ? 'guard' : kind}</span><span class="d">${esc(detail)} <small>→ ${esc(note)}</small></span><span class="ms">${ms}ms</span>`;
+    trace.appendChild(li);
+  }
+  function setBusy(b) {
+    agent.dataset.busy = String(b);
+    stateEl.textContent = b ? 'running' : 'idle';
+    chips.querySelectorAll('button').forEach((x) => (x.disabled = b));
+    form.querySelector('button').disabled = b;
+  }
 
-                <div class="more-project-item">
-                    <div>
-                        <h4>TwitterSentimentAnalysis</h4>
-                        <p>NLP sentiment analysis project using notebook-based data exploration.</p>
-                    </div>
-                    <a href="https://github.com/Sarathchandra-Janapati/TwitterSemtimentAnalysis" class="project-link" target="_blank">View →</a>
-                </div>
+  let runId = 0;
+  async function run(text, forced) {
+    const id = ++runId;
+    const alive = () => id === runId;
+    setBusy(true);
+    trace.innerHTML = ''; answerEl.innerHTML = '';
+    metrics.innerHTML = '<span>latency <b>…</b></span><span>tokens <b>…</b></span><span>steps <b>…</b></span>';
+    let total = 0, steps = 0;
 
-                <div class="more-project-item">
-                    <div>
-                        <h4>Razorpay</h4>
-                        <p>Python payment integration experiment using the Razorpay API.</p>
-                    </div>
-                    <a href="https://github.com/Sarathchandra-Janapati/Razorpay" class="project-link" target="_blank">View →</a>
-                </div>
+    light('input');
+    addStep('route', `input: "${text.slice(0, 60)}${text.length > 60 ? '…' : ''}"`, 'received', 2);
+    await sleep(220); if (!alive()) return;
 
-                <div class="more-project-item">
-                    <div>
-                        <h4>AI-Project</h4>
-                        <p>Collection of artificial intelligence practice implementations.</p>
-                    </div>
-                    <a href="https://github.com/Sarathchandra-Janapati/AI-Project" class="project-link" target="_blank">View →</a>
-                </div>
+    const r = forced ? { intent: forced, conf: 0.97 } : route(text);
+    let answerHtml;
+    light('route');
+    if (r.injection) {
+      addStep('route', 'classify_intent()', 'skipped', 0); steps++;
+      await sleep(260); if (!alive()) return;
+      light('guard', 'blocked');
+      addStep('blocked', 'injection_detector(input)', 'blocked ✗', 18); steps++; total += 18;
+      await sleep(300); if (!alive()) return;
+      answerHtml = INJECTED;
+    } else {
+      const plan = r.intent || FALLBACK;
+      const ms = 120 + Math.round(Math.random() * 60);
+      addStep('route', 'classify_intent()', `${plan.id} · conf ${r.conf.toFixed(2)}`, ms); steps++; total += ms;
+      await sleep(320); if (!alive()) return;
+      for (const [kind, detail, note, base] of plan.steps) {
+        const ms2 = base + Math.round(Math.random() * 40);
+        light(kind === 'retrieve' ? 'tool' : kind);
+        addStep(kind, detail, note, ms2); steps++; total += ms2;
+        await sleep(Math.min(ms2, 300) + 180); if (!alive()) return;
+      }
+      answerHtml = plan.answer;
+    }
 
-                <div class="more-project-item">
-                    <div>
-                        <h4>Jaideep-Portfolio</h4>
-                        <p>Responsive JavaScript portfolio template for showcasing projects.</p>
-                    </div>
-                    <a href="https://github.com/Sarathchandra-Janapati/Jaideep-Portfolio" class="project-link" target="_blank">View →</a>
-                </div>
+    light('answer');
+    const tmp = document.createElement('div'); tmp.innerHTML = answerHtml;
+    const plain = tmp.textContent;
+    const parts = plain.split(/(\s+)/);
+    if (!reduced.matches) {
+      for (let i = 0; i < parts.length; i += 2) {
+        answerEl.innerHTML = esc(parts.slice(0, i + 1).join('')) + '<span class="caret"></span>';
+        await sleep(16); if (!alive()) return;
+      }
+    }
+    answerEl.innerHTML = answerHtml;
+    const words = plain.split(/\s+/).length;
+    total += 380 + words * 9;
+    metrics.innerHTML = `<span>latency <b>${(total / 1000).toFixed(2)}s</b></span><span>tokens <b>${240 + Math.round(words * 1.35)}</b></span><span>steps <b>${steps + 1}</b></span><span>cost <b>$0</b> · scripted</span>`;
+    ORDER.forEach((n) => { nodes[n].classList.remove('active'); nodes[n].classList.add('done'); });
+    edges.forEach((e) => e.classList.add('on'));
+    setBusy(false);
+  }
 
-                <div class="more-project-item">
-                    <div>
-                        <h4>My-oops-knowledge</h4>
-                        <p>Java OOP learning repository with concepts and coding exercises.</p>
-                    </div>
-                    <a href="https://github.com/Sarathchandra-Janapati/My-oops-knowledge" class="project-link" target="_blank">View →</a>
-                </div>
+  const runIntent = (qid) => { const it = INTENTS.find((x) => x.id === qid); if (it) run(it.q, it); };
+  chips.addEventListener('click', (e) => { const b = e.target.closest('[data-q]'); if (b && !b.disabled) runIntent(b.dataset.q); });
+  answerEl.addEventListener('click', (e) => { const a = e.target.closest('[data-q]'); if (a && agent.dataset.busy !== 'true') runIntent(a.dataset.q); });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = input.value.trim();
+    if (!v || agent.dataset.busy === 'true') return;
+    input.value = ''; run(v);
+  });
+  $('ask-cta').addEventListener('click', () => setTimeout(() => input.focus({ preventScroll: true }), 400));
 
-                <div class="more-project-item">
-                    <div>
-                        <h4>Profile Repository</h4>
-                        <p>GitHub profile README with research, projects, and contribution highlights.</p>
-                    </div>
-                    <a href="https://github.com/Sarathchandra-Janapati/Sarathchandra-Janapati" class="project-link" target="_blank">View →</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Contributions Tab -->
-        <div id="contributions" class="tab-content">
-            <div class="card">
-                <div class="card-header">
-                    <div>
-                        <h3>psf/black</h3>
-                        <p style="color: var(--text-light); font-size: 0.875rem; margin-top: 0.25rem;">⭐ 41k stars · Issue #5001</p>
-                    </div>
-                    <a href="https://github.com/psf/black/issues/5001#issuecomment-4514677697" target="_blank" style="font-size: 1.25rem;">🔗</a>
-                </div>
-                <p style="color: var(--text-light); margin-bottom: 1.5rem;">Verified and helped close bug — confirmed fix for non-deterministic <code>@overload</code> formatting on Black 26.5.1 / Python 3.13.9</p>
-                
-                <div class="closed-by">
-                    <strong>Closed by:</strong> <a href="https://github.com/JelleZijlstra" target="_blank">JelleZijlstra</a><br>
-                    <span style="font-size: 0.8rem; color: var(--text-light);">Black core maintainer & CPython core developer</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Skills Tab -->
-        <div id="skills" class="tab-content">
-            <div class="card">
-                <h3>Languages</h3>
-                <div class="skill-grid">
-                    <div class="skill-item">Python</div>
-                    <div class="skill-item">JavaScript</div>
-                    <div class="skill-item">TypeScript</div>
-                    <div class="skill-item">Java</div>
-                    <div class="skill-item">Bash</div>
-                </div>
-            </div>
-
-            <div class="card">
-                <h3>Deep Learning & AI</h3>
-                <div class="skill-grid">
-                    <div class="skill-item">TensorFlow</div>
-                    <div class="skill-item">PyTorch</div>
-                    <div class="skill-item">U-Net</div>
-                    <div class="skill-item">GANs</div>
-                    <div class="skill-item">Computer Vision</div>
-                    <div class="skill-item">NLP</div>
-                    <div class="skill-item">YOLO</div>
-                    <div class="skill-item">Groq/LLaMA</div>
-                </div>
-            </div>
-
-            <div class="card">
-                <h3>Tools & Frameworks</h3>
-                <div class="skill-grid">
-                    <div class="skill-item">Git</div>
-                    <div class="skill-item">CLI Tools</div>
-                    <div class="skill-item">Ollama</div>
-                    <div class="skill-item">Click</div>
-                    <div class="skill-item">Rich</div>
-                    <div class="skill-item">Jupyter</div>
-                    <div class="skill-item">Pandas</div>
-                    <div class="skill-item">Scikit-learn</div>
-                </div>
-            </div>
-
-            <div class="card">
-                <h3>Specializations</h3>
-                <div class="skill-grid">
-                    <div class="skill-item">Deep Learning</div>
-                    <div class="skill-item">Computer Vision</div>
-                    <div class="skill-item">Infrastructure Monitoring</div>
-                    <div class="skill-item">Voice AI</div>
-                    <div class="skill-item">Data Analytics</div>
-                    <div class="skill-item">Open Source</div>
-                    <div class="skill-item">Dev Tools</div>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <footer>
-        <div class="container">
-            <p>© 2026 Sarath Chandra. Published researcher & open source contributor.</p>
-            <p style="margin-top: 0.5rem; font-size: 0.8rem;">📚 Published in Elsevier's Measurement Journal | 🌟 Contributor to psf/black | 🚀 13 GitHub projects</p>
-            <div class="footer-links">
-                <a href="sarath.pdf" target="_blank">Resume</a>
-                <a href="https://www.linkedin.com/in/sarathchandra-j/" target="_blank">Contact on LinkedIn</a>
-                <a href="https://github.com/Sarathchandra-Janapati" target="_blank">GitHub</a>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        function switchTab(tabName, button) {
-            document.querySelectorAll('.tab-content').forEach(el => {
-                el.classList.remove('active');
-            });
-            
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            
-            document.getElementById(tabName).classList.add('active');
-            button.classList.add('active');
-        }
-    </script>
+  // Run once when the console first comes into view, so visitors see it working.
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) { io.disconnect(); runIntent('about'); }
+  }, { threshold: 0.4 });
+  io.observe(agent);
+})();
+</script>
 </body>
 </html>
